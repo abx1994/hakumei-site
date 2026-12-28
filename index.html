@@ -41,6 +41,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:T,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.85;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
+img{height:auto}
 .wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
 h1,h2,h3{font-family:D,serif;line-height:1.3;font-weight:900}
 h2{font-size:clamp(30px,4.2vw,46px)}
@@ -73,7 +74,7 @@ header.top+main .hero{margin-top:-72px;padding-top:calc(72px + clamp(56px,9vw,11
 /* ===== hero ===== */
 .hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,110px) 0 clamp(80px,11vw,140px);isolation:isolate}
 .sky{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--blue) 0%,var(--violet) 48%,var(--paper) 100%)}
-.sky::after{content:"";position:absolute;left:50%;bottom:-28%;width:120%;aspect-ratio:2.4/1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(242,179,140,.75),rgba(242,179,140,.28) 55%,transparent 75%);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+.sky::after{content:"";position:absolute;left:50%;bottom:-28%;width:120%;aspect-ratio:2.4/1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(242,179,140,.75),rgba(242,179,140,.28) 55%,transparent 75%);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both,breathe 9s 2.4s ease-in-out infinite}
 @keyframes rise{from{opacity:0;transform:translate(-50%,14%)}to{opacity:1;transform:translate(-50%,0)}}
 .hero .wrap{display:grid;justify-items:center;text-align:center}
 .hero .logo{width:min(300px,62vw);color:var(--ink);animation:fade 1.2s .2s ease both}
@@ -143,6 +144,30 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 footer .mark{height:34px;width:auto;color:var(--ink)}
 footer .mark svg{height:34px;width:auto}
 
+
+/* ===== works ===== */
+.works{padding-top:clamp(72px,10vw,120px)}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.work{position:relative;overflow:hidden;border-radius:28px;padding:34px 34px 0;min-height:520px;display:flex;flex-direction:column;isolation:isolate}
+.work:nth-child(1){background:linear-gradient(165deg,#DCE5F1,var(--blue))}
+.work:nth-child(2){background:linear-gradient(165deg,#F1E7EF,var(--violet))}
+.work:nth-child(3){background:linear-gradient(165deg,#FBE9DC,#F6D3BC)}
+.work:nth-child(4){background:linear-gradient(165deg,#3A414F,var(--ink));color:var(--paper)}
+.work::after{content:"";position:absolute;z-index:-1;left:50%;bottom:-30%;width:110%;aspect-ratio:2/1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent 70%)}
+.work:nth-child(4)::after{background:radial-gradient(closest-side,rgba(242,179,140,.28),transparent 70%)}
+.work .tag{align-self:flex-start;font-family:D;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--copper)}
+.work:nth-child(4) .tag{background:rgba(242,179,140,.18);color:var(--peach)}
+.work h3{font-size:clamp(24px,2.4vw,30px);margin-top:16px;font-weight:900}
+.work p{color:var(--ink-soft);font-size:17px;line-height:1.7;margin-top:6px;max-width:380px}
+.work:nth-child(4) p{color:rgba(251,244,234,.72)}
+.shot{margin-top:auto;padding-top:30px;display:flex;justify-content:center;will-change:transform}
+.phone{width:min(260px,62%);border-radius:38px 38px 0 0;padding:9px 9px 0;background:#1E222B;box-shadow:0 30px 60px -28px rgba(46,52,64,.6);transform:translateY(var(--py,40px));transition:transform .2s linear}
+.phone img{border-radius:30px 30px 0 0;width:100%;aspect-ratio:9/13;object-fit:cover;object-position:top}
+.sheet{width:min(300px,70%);transform:translateY(var(--py,40px)) rotate(-4deg);border-radius:6px 6px 0 0;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);overflow:hidden;transition:transform .2s linear}
+.sheet img{width:100%;aspect-ratio:1323/1500;object-fit:cover;object-position:top}
+.work:hover .phone,.work:hover .sheet{filter:brightness(1.02)}
+@keyframes breathe{0%,100%{opacity:1;transform:translate(-50%,0) scale(1)}50%{opacity:.82;transform:translate(-50%,2%) scale(1.04)}}
+
 /* ===== reveal ===== */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -156,12 +181,18 @@ footer .mark svg{height:34px;width:auto}
   .about .wrap{grid-template-columns:1fr}
   .grid,.steps{grid-template-columns:1fr 1fr}
   .why .list{grid-template-columns:1fr}
+  .wgrid{grid-template-columns:1fr}
+  .work{min-height:480px}
 }
 @media (max-width:600px){
   body{font-size:17px}
   .grid,.steps{grid-template-columns:1fr}
   .top .btn-sm{display:none}
   .fab{display:grid}
+  .work{min-height:0;padding:26px 24px 0}
+  .shot{padding-top:22px}
+  .phone{width:74%}
+  .sheet{width:78%}
   .hero .btn{width:100%;justify-content:center}
   .panel .btn{width:100%;justify-content:center}
 }
@@ -300,6 +331,7 @@ footer .mark svg{height:34px;width:auto}
 </svg></a>
     <nav aria-label="الأقسام">
       <a href="#about">من نحن</a>
+      <a href="#work">أعمالنا</a>
       <a href="#services">وش نسوي</a>
       <a href="#process">طريقة شغلنا</a>
       <a href="#contact">تواصل</a>
@@ -468,6 +500,24 @@ footer .mark svg{height:34px;width:auto}
   </div>
 </section>
 
+<section class="works" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <span class="eyebrow">أعمالنا</span>
+        <h2>أفكار صارت تطبيقات</h2>
+      </div>
+      <p class="lead">كل واحد من هذي بدأ بجملة وحدة، والحين صار شي يُستخدم.</p>
+    </div>
+    <div class="wgrid">
+      <article class="work rv"><span class="tag">كوابز</span><h3>سوق التغليف للشركات</h3><p>المشتري يطلب تسعيرة مرّة وحدة، والموردين يرسلون عروضهم، وهو يقارن ويختار.</p><div class="shot"><div class="phone"><img src="img/work/k-3-compare.jpg" alt="شاشة مقارنة عروض الموردين في تطبيق كوابز" loading="lazy" width="640" height="1373"></div></div></article>
+      <article class="work rv"><span class="tag">مساحتي</span><h3>مساعدك الشخصي على الآيفون</h3><p>فواتيرك وضماناتك وملاحظاتك في مكان واحد، وتسأله بكلامك وهو يجاوب.</p><div class="shot"><div class="phone"><img src="img/work/m-ac.jpg" alt="شاشة سجل صيانة المكيف في تطبيق مساحتي" loading="lazy" width="640" height="1336"></div></div></article>
+      <article class="work rv"><span class="tag">ظهير</span><h3>خدمات المنزل</h3><p>كهربائي، سبّاك، تكييف، ودهان. تختار الخدمة ويوصلك الفني لين باب البيت.</p><div class="shot"><div class="phone"><img src="img/work/z-home.jpg" alt="الشاشة الرئيسية لتطبيق ظهير لخدمات المنزل" loading="lazy" width="640" height="1417"></div></div></article>
+      <article class="work rv"><span class="tag">فدرة</span><h3>هوية ومنصة لفريق محتوى</h3><p>من الشعار والألوان لين ملف الأعمال والمنصة اللي يعرضون فيها شغلهم.</p><div class="shot"><div class="sheet"><img src="img/work/fidrah-cover.jpg" alt="غلاف ملف أعمال فدرة" loading="lazy" width="640" height="905"></div></div></article>
+    </div>
+  </div>
+</section>
+
 <section class="services" id="services">
   <div class="wrap">
     <div class="head rv">
@@ -621,6 +671,8 @@ const hdr=document.getElementById('top');
 addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>8),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+const shots=[...document.querySelectorAll('.phone,.sheet')];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let tk=0;const par=()=>{tk=0;const vh=innerHeight;shots.forEach(el=>{const r=el.closest('.work').getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));el.style.setProperty('--py',(60-p*70).toFixed(1)+'px')})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(par)},{passive:true});par()}
 </script>
 </body>
 </html>
