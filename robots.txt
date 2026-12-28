@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hakumei-sa.com/sitemap.xml
